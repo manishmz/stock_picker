@@ -1,0 +1,33 @@
+find_trending_companies:
+  description: >
+    As of 3/22/2026, identify the top trending companies in {sector} by scanning the latest news from India and global
+    sources. Give preference to companies influenced by the US–Israel–Iran conflict, crude oil volatility, rupee movement,
+    supply chain changes, defence spending, or sector-wide disruption. Ensure the companies have not been selected before.
+  expected_output: >
+    A list of 2-3 trending Indian companies in {sector}.
+  agent: trending_company_finder
+  output_file: output/trending_companies.json
+
+research_trending_companies:
+  description: >
+    Using the list of trending companies, research each in detail (as of 3/22/2026). Include fundamentals, risk exposure,
+    geopolitical sensitivity, valuation context, supply-chain impacts, macro risks, and sector outlook given the
+    US–Israel–Iran conflict’s effect on Indian markets.
+  expected_output: >
+    A detailed research report on all trending companies.
+  agent: financial_researcher
+  context:
+    - find_trending_companies
+  output_file: output/research_report.json
+
+pick_best_company:
+  description: >
+    Review all research findings and select the best company for investment under the current geopolitical and economic
+    climate (dated 3/22/2026). Send a push notification to the user with a brief justification. Then provide a comprehensive
+    report explaining why the chosen company is the best option and why others were not selected.
+  expected_output: >
+    The final selected company with justification, alongside explanations for rejecting other candidates.
+  agent: stock_picker
+  context:
+    - research_trending_companies
+  output_file: output/decision.md
